@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BACKUP RAW Pro - Automate Your Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        html {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .hero-shadow {
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.15);
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-input:checked ~ .accordion-content {
+            max-height: 1000px;
+            padding-bottom: 1rem;
+        }
+        .accordion-input:checked ~ label .arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-[#F5F5F7] text-gray-900 pt-10">
+
+    <!-- 1. SCARCITY BAR (URGENCY) -->
+    <div class="fixed top-0 w-full z-[60] bg-red-600 text-white text-xs md:text-sm font-medium py-2 text-center shadow-md">
+        <p class="animate-pulse">🔥 PROMO TERBATAS: Diskon 73% berakhir saat stock lisensi habis!</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-8 glass-panel transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-black rounded-lg flex items-center justify-center text-white font-bold text-xs shadow-lg">BR</div>
+                <span class="font-semibold tracking-tight text-lg">BACKUP RAW Pro</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#features" class="hidden md:block text-sm font-medium text-gray-500 hover:text-black transition-colors">Fitur</a>
+                <a href="#testimonials" class="hidden md:block text-sm font-medium text-gray-500 hover:text-black transition-colors">Review</a>
+                <a href="#pricing" class="inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-white transition-all duration-200 bg-black rounded-full hover:bg-gray-800 hover:scale-105 shadow-md">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: HERO (ATTENTION & BENEFIT STACK) -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full bg-white border border-gray-200 shadow-sm text-xs font-medium text-gray-600 uppercase tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                Web-Based Tool • 100% Offline
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6 text-gray-900">
+                Anda Dibayar Untuk Memotret, <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600">Bukan Mencari File.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed font-light px-4">
+                Hentikan "Culling Hell" manual. Otomatiskan pencocokan RAW + JPG dalam hitungan detik. Support Sony, Canon, Nikon, Fuji, & lainnya.
+            </p>
+
+            <!-- Benefit Checkmarks (Trust Signals) -->
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-600 mb-10 font-medium">
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Tanpa Instalasi Berat</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Windows & Mac Support</span>
+                <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> Aman (Offline)</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 px-6">
+                <a href="#pricing" class="w-full sm:w-auto px-8 py-4 bg-[#0071E3] hover:bg-[#0077ED] text-white rounded-full font-medium text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 ring-4 ring-blue-500/10">
+                    Percepat Workflow Saya &mdash; Rp 80rb
+                </a>
+                <span class="text-sm text-gray-500 font-medium flex items-center gap-1">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-gray-400"></i> Garansi 30 Hari Uang Kembali
+                </span>
+            </div>
+
+            <!-- UI Mockup Area -->
+            <div class="relative mx-auto max-w-5xl px-4 sm:px-6">
+                <div class="relative rounded-2xl bg-[#0f172a] border border-gray-700 hero-shadow overflow-hidden p-1 shadow-2xl group cursor-default">
+                    <!-- Mockup Header -->
+                    <div class="bg-[#1e293b] border-b border-gray-700 px-4 py-3 flex items-center justify-between rounded-t-xl">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="text-xs text-gray-400 font-mono">BACKUP RAW Pro - v1.0</div>
+                        <div class="w-4"></div>
+                    </div>
+                    <!-- Mockup Body -->
+                    <div class="p-8 bg-[#0f172a] flex flex-col items-center relative min-h-[300px]">
+                        <!-- Abstract UI Representation -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-8 opacity-90">
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                                <div class="flex items-center gap-3 text-white mb-2">
+                                    <i data-lucide="filter" class="w-4 h-4 text-pink-500"></i> <span class="text-sm font-medium">Mode: Scan JPG Selects</span>
+                                </div>
+                                <div class="h-2 w-2/3 bg-gray-700 rounded-full"></div>
+                            </div>
+                            <div class="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                                <div class="flex items-center gap-3 text-white mb-2">
+                                    <i data-lucide="hard-drive" class="w-4 h-4 text-purple-500"></i> <span class="text-sm font-medium">Output: HDD_Edit_Material</span>
+                                </div>
+                                <div class="h-2 w-1/2 bg-gray-700 rounded-full"></div>
+                            </div>
+                        </div>
+                        <!-- Active Log Simulation -->
+                        <div class="w-full bg-black/40 rounded-lg p-4 font-mono text-xs text-left border border-gray-700/50 h-40 overflow-hidden relative">
+                            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent via-transparent to-[#0f172a] pointer-events-none"></div>
+                            <p class="text-green-400 mb-1">✓ Copied: DSC_0988.ARW (24MB)</p>
+                            <p class="text-green-400 mb-1">✓ Copied: DSC_0989.ARW (24MB)</p>
+                            <p class="text-yellow-500 mb-1">⏩ Skipped (Duplicate): DSC_0990.ARW</p>
+                            <p class="text-green-400 mb-1">✓ Copied: DSC_0992.ARW (24MB)</p>
+                            <p class="text-blue-400 animate-pulse">... processing queue (45/500)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: THE PAIN (AGITATION & LOSS AVERSION) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Hitung Harga Waktu Anda</h2>
+                <p class="text-gray-500 mt-2">Masalah manual bukan cuma "lelah", tapi "rugi".</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 text-center md:text-left bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-100 shadow-sm">
+                <div class="md:w-1/2">
+                    <p class="text-gray-600 mb-4 leading-relaxed font-medium">
+                        Jika rate Anda Rp 500rb/jam, dan Anda menghabiskan 2 jam setiap project untuk mencari file...
+                    </p>
+                    <ul class="space-y-4 mb-6">
+                        <li class="flex items-center gap-4 text-gray-700 p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
+                            <div class="bg-red-100 p-2 rounded-full"><i data-lucide="minus-circle" class="w-5 h-5 text-red-500"></i></div>
+                            <span><b>Rp 1 Juta</b> hilang per project.</span>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-700 p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
+                            <div class="bg-red-100 p-2 rounded-full"><i data-lucide="minus-circle" class="w-5 h-5 text-red-500"></i></div>
+                            <span><b>Mata Lelah</b> sebelum mulai mengedit.</span>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-700 p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
+                            <div class="bg-red-100 p-2 rounded-full"><i data-lucide="minus-circle" class="w-5 h-5 text-red-500"></i></div>
+                            <span><b>Resiko Human Error</b> (File RAW tertinggal).</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 w-full border-l border-gray-200 md:pl-12">
+                    <h3 class="font-bold text-xl text-gray-900 mb-4">Solusi BACKUP RAW Pro:</h3>
+                    <div class="flex flex-col gap-6">
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">5 Menit</p>
+                            <p class="text-sm text-gray-500">Waktu yang dibutuhkan untuk ribuan file.</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-gray-900">100% Akurat</p>
+                            <p class="text-sm text-gray-500">Zero error pencocokan file.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: HOW IT WORKS -->
+    <section class="py-24 bg-[#F5F5F7]" id="features">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4 text-gray-900">3 Langkah Mudah</h2>
+            <p class="text-gray-500 mb-16 max-w-xl mx-auto">Sederhanakan proses <i>ingest</i> file Anda.</p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200/60 shadow-sm text-left hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-10 h-10 bg-black text-white rounded-lg flex items-center justify-center font-bold text-lg mb-6">1</div>
+                    <h3 class="text-lg font-bold mb-2">Pilih Dump Folder</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Arahkan ke folder RAW (SD Card/SSD) yang berisi seluruh hasil jepretan hari itu.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200/60 shadow-sm text-left relative hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-10 h-10 bg-black text-white rounded-lg flex items-center justify-center font-bold text-lg mb-6">2</div>
+                    <h3 class="text-lg font-bold mb-2">Input "Selects"</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Pilih folder JPG culling, <b>ATAU</b> cukup paste daftar nomor file (misal: "8821, 9901") dari chat klien.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-200/60 shadow-sm text-left hover:shadow-lg transition-shadow duration-300">
+                    <div class="w-10 h-10 bg-[#0071E3] text-white rounded-lg flex items-center justify-center font-bold text-lg mb-6">3</div>
+                    <h3 class="text-lg font-bold mb-2 text-[#0071E3]">Auto-Match & Copy</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Software menyalin hanya RAW yang cocok ke folder baru. Aman, <i>Non-Destructive</i>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: KEY FEATURES (Benefit Driven) -->
+    <section class="py-24 bg-black text-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="mb-16 md:text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Dibuat Oleh Fotografer, Untuk Fotografer</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-900/30 transition-colors">
+                        <i data-lucide="shield-alert" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Anti-Stress Crash Proof</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        SSD penuh saat transfer? Jangan panik. Software <b>Pause otomatis</b>. Ganti drive tujuan tanpa harus mengulang dari nol.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-pink-900/30 transition-colors">
+                        <i data-lucide="scan-line" class="w-6 h-6 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Client List Matcher</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Klien kirim revisi via WA (misal: "8821, 9901")? Paste angkanya, software langsung temukan RAW aslinya.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-900/30 transition-colors">
+                        <i data-lucide="history" class="w-6 h-6 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Resume</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Browser tertutup? Mati lampu? Software mengingat file mana yang sudah di-backup. Lanjutkan dengan satu klik.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-900/30 transition-colors">
+                        <i data-lucide="file-text" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Laporan "Zero-Error"</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Pastikan tidak ada file "Selects" yang tertinggal. Dapat laporan detail: <i>Copied</i>, <i>Skipped</i>, dan <i>Not Found</i>.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-900/30 transition-colors">
+                        <i data-lucide="laptop" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ringan & Universal</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Berbasis Web = 0% Disk Space. Support <b>Windows 8-11</b> dan <b>macOS</b> (Intel & Silicon). Wajib Chrome/Edge.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-gray-900 p-8 rounded-2xl border border-gray-800 hover:border-gray-600 transition-colors group">
+                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gray-700 transition-colors">
+                        <i data-lucide="lock" class="w-6 h-6 text-gray-200"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">100% Aman (NDA Safe)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Tidak ada upload cloud. Data foto tidak pernah meninggalkan komputer (Localhost).
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Compatibility Banner -->
+            <div class="mt-16 pt-16 border-t border-gray-800">
+                <p class="text-center text-gray-500 mb-8 text-sm uppercase tracking-widest">Support Semua Merk Kamera</p>
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex items-center gap-3 w-48 sm:w-auto order-first sm:order-none">
+                        <i data-lucide="camera" class="w-8 h-8 text-yellow-500"></i>
+                        <div class="text-left">
+                            <div class="font-bold text-white">All RAW Formats</div>
+                            <div class="text-xs text-gray-500">ARW, CR3, NEF, RAF, DNG</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 w-48 sm:w-auto">
+                        <i data-lucide="chrome" class="w-8 h-8 text-blue-400"></i>
+                        <div class="text-left">
+                            <div class="font-bold text-white">Via Chrome/Edge</div>
+                            <div class="text-xs text-gray-500">PC & Mac Desktop</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: SOCIAL PROOF (TESTIMONIALS) -->
+    <section id="testimonials" class="py-24 bg-white border-b border-gray-200">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12 text-gray-900">Apa Kata Mereka?</h2>
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex text-yellow-400 mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-gray-600 mb-4 italic">"Biasanya saya butuh 3 jam untuk misahin RAW wedding. Pake tools ini cuma 5 menit sambil bikin kopi. Gila."</p>
+                    <p class="font-bold text-gray-900 text-sm">- Aldi, Wedding Photographer</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                    <div class="flex text-yellow-400 mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                    <p class="text-gray-600 mb-4 italic">"Fitur input manualnya juara. Klien kasih list nomor file 'acak-acakan' di WA, tinggal copy-paste beres."</p>
+                    <p class="font-bold text-gray-900 text-sm">- Rina, Portrait Studio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: OFFER STACK (PRICING) -->
+    <section id="pricing" class="py-24 bg-[#F5F5F7]">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">Penawaran Spesial</h2>
+            <p class="text-lg text-gray-600 mb-10">
+                Lebih murah dari sekali makan siang, dipakai seumur hidup.
+            </p>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-gray-200 max-w-lg mx-auto transform transition hover:scale-[1.01]">
+                <div class="bg-black text-white py-3 text-sm font-bold tracking-widest uppercase">
+                    Best Value Deal
+                </div>
+                <div class="p-8 md:p-12">
+                    <div class="flex flex-col items-center mb-6">
+                        <span class="text-gray-400 line-through text-lg font-medium mb-2">Harga Normal: Rp 300.000</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-5xl font-bold text-red-600">Rp 80.000</span>
+                        </div>
+                        <span class="text-gray-500 text-sm font-medium mt-2">Sekali Bayar • Lisensi Lifetime</span>
+                    </div>
+                    
+                    <div class="text-left space-y-4 mb-8 bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p class="font-bold text-gray-900 mb-2 border-b border-gray-200 pb-2">Apa yang Anda dapatkan:</p>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500"></i> Akses Full BACKUP RAW Pro
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500"></i> Gratis Update v1.x Selamanya
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500"></i> Prioritas Support via WA
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500"></i> <b>BONUS:</b> PDF Panduan Workflow Cepat
+                        </li>
+                    </div>
+
+                    <a href="https://wa.me/6281928241705?text=halo%20bang%2Caku%20ingin%20pesan%20tools%20BACKUP%20RAW%20PRO%20sekarang" target="_blank" class="block w-full py-4 bg-[#25D366] text-white rounded-xl font-bold text-xl hover:bg-[#20bd5a] transition-all shadow-lg hover:shadow-xl flex justify-center items-center gap-2">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i> Pesan Sekarang
+                    </a>
+                    <p class="mt-4 text-xs text-red-500 font-bold animate-pulse bg-red-50 inline-block px-3 py-1 rounded-full border border-red-100">
+                        ⚠️ Stock Terbatas - Harga akan naik!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: FAQ (OBJECTION HANDLING) -->
+    <section class="py-24 bg-white">
+        <div class="max-w-2xl mx-auto px-6">
+            <h2 class="text-2xl font-bold text-center mb-8">Pertanyaan Umum (FAQ)</h2>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <input type="checkbox" id="faq1" class="hidden accordion-input">
+                    <label for="faq1" class="flex justify-between items-center cursor-pointer font-medium text-gray-900 hover:text-[#0071E3]">
+                        Apakah aman? Data saya diupload?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 arrow transition-transform"></i>
+                    </label>
+                    <div class="accordion-content text-sm text-gray-600 mt-2">
+                        100% Aman. Tools ini berjalan offline di browser Anda. Tidak ada satu pun foto yang diupload ke internet.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <input type="checkbox" id="faq2" class="hidden accordion-input">
+                    <label for="faq2" class="flex justify-between items-center cursor-pointer font-medium text-gray-900 hover:text-[#0071E3]">
+                        Bisa dipakai di Macbook M1/M2/M3?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 arrow transition-transform"></i>
+                    </label>
+                    <div class="accordion-content text-sm text-gray-600 mt-2">
+                        Bisa banget! Asalkan Anda membukanya menggunakan Google Chrome atau Microsoft Edge versi terbaru.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border-b border-gray-200 pb-4">
+                    <input type="checkbox" id="faq3" class="hidden accordion-input">
+                    <label for="faq3" class="flex justify-between items-center cursor-pointer font-medium text-gray-900 hover:text-[#0071E3]">
+                        Apakah lisensi ada masa aktifnya?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 arrow transition-transform"></i>
+                    </label>
+                    <div class="accordion-content text-sm text-gray-600 mt-2">
+                        Tidak. Sekali bayar untuk selamanya (Lifetime). Anda juga dapat gratis update jika ada versi baru di seri v1.x.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#F5F5F7] py-12 border-t border-gray-200 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-black rounded-md flex items-center justify-center text-white font-bold text-[10px]">BR</div>
+                <span class="font-semibold text-sm text-gray-900">BACKUP RAW Pro</span>
+            </div>
+            <div class="text-sm text-gray-500">
+                &copy; 2024. All rights reserved. 
+            </div>
+            <div class="flex gap-6 text-sm text-gray-500">
+                <a href="#" class="hover:text-black">Privacy Policy</a>
+                <a href="#" class="hover:text-black">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
